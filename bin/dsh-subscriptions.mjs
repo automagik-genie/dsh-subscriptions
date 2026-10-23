@@ -137,7 +137,7 @@ export function renderTui(data, { color = false } = {}) {
   const red = (text) => color ? '\x1b[31m' + text + '\x1b[0m' : text
   const lines = []
   lines.push('DSH Subscriptions' + (health.version ? ' ' + health.version : '') + '  ' + (health.status === 'healthy' ? green('healthy') : red(health.status || 'unknown')))
-  lines.push(dim('accounts: ' + (checks.connectedAccounts || 0) + ' configured · key-rotation: ' + (checks.keyRotation ? 'yes' : 'no') + ' · ollama: ' + (checks.ollama ? 'yes' : 'no') + ' · webhook: ' + (checks.webhook ? 'yes' : 'no')))
+  lines.push(dim('accounts: ' + (checks.connectedAccounts || 0) + ' configured · key-rotation: ' + (checks.keyRotation ? 'yes' : 'no') + ' · webhook: ' + (checks.webhook ? 'yes' : 'no')))
   lines.push('')
   lines.push('ACCOUNTS')
   for (const account of accounts) {

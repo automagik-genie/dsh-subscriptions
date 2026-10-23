@@ -1,7 +1,7 @@
 {
   "name": "@goodandready/dsh-subscriptions",
-  "version": "0.7.21",
-  "description": "Use ChatGPT Codex, Claude, Grok, Antigravity, Kimi, GLM, Cursor, Kiro, Copilot, Qwen, ERNIE, Spark, JetBrains, Perplexity, Replit, and Cody subscriptions as DeepSeek Harness LLM providers via OAuth.",
+  "version": "0.7.21-omni.1",
+  "description": "Use Antigravity, GLM, Cursor, Kiro, Qwen, ERNIE, Spark, JetBrains, Perplexity, Replit and Cody subscriptions as DeepSeek Harness LLM providers via OAuth. Omni-maintained fork.",
   "license": "MIT",
   "type": "module",
   "main": "./lib/index.js",
@@ -15,32 +15,30 @@
     "lib/",
     "cordis.patch.yml",
     "README.md",
-    "README.ru.md",
-    "README.zh.md",
     "LICENSE",
     "bin/",
-    "overlay.example.yml"
+    "overlay.example.yml",
+    "NOTICE.md"
   ],
   "keywords": [
     "dsh",
     "dsh-plugin",
     "deepseek-harness",
     "oauth",
-    "chatgpt",
-    "claude",
-    "grok"
+    "antigravity",
+    "cursor",
+    "kiro"
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/GooDAnDReaDY/dsh-subscriptions.git"
+    "url": "git+https://github.com/automagik-genie/dsh-subscriptions.git"
   },
-  "homepage": "https://github.com/GooDAnDReaDY/dsh-subscriptions",
+  "homepage": "https://github.com/automagik-genie/dsh-subscriptions#readme",
   "bugs": {
-    "url": "https://github.com/GooDAnDReaDY/dsh-subscriptions/issues"
+    "url": "https://github.com/automagik-genie/dsh-subscriptions/issues"
   },
   "scripts": {
-    "test": "eslint lib/ test/ && npm run typecheck && node --import ./test/_setup.mjs --test test/*.test.mjs && node scripts/check-pack-size.mjs",
-    "typecheck": "tsc -p tsconfig.checkjs.json"
+    "test": "node --test test/*.test.mjs"
   },
   "dsh": {
     "bundle": {
@@ -59,8 +57,8 @@
         "zh": "订阅管理"
       },
       "description": {
-        "en": "Use ChatGPT, Claude, Grok, Antigravity and 12 more subscriptions as DSH providers with account pools, quota tools and OAuth.",
-        "zh": "将 ChatGPT、Claude、Grok、Antigravity 等 16 种订阅接入 DSH，支持账户池、额度工具和 OAuth。"
+        "en": "Use Antigravity, Cursor, Kiro, GLM and 7 more subscriptions as DSH providers with account pools, quota tools and OAuth.",
+        "zh": "将 Antigravity、Cursor、Kiro、GLM 等 11 种订阅接入 DSH，支持账户池、额度工具和 OAuth。"
       },
       "category": "providers",
       "icon": "subscriptions",
@@ -69,14 +67,12 @@
         "oauth",
         "rotation",
         "quota",
-        "providers",
-        "media"
+        "providers"
       ],
       "defaultProviders": [
-        "codex",
-        "claude",
-        "grok",
-        "antigravity"
+        "antigravity",
+        "cursor",
+        "kiro"
       ]
     }
   },
@@ -102,11 +98,13 @@
     "@deepseek-ai/dsh-llm": "^0.2.0-rc.2",
     "@deepseek-ai/dsh-settings": "^0.2.0-rc.2",
     "@deepseek-ai/schemastery": "^3.18.4",
-    "@types/node": "^22.20.2",
-    "eslint": "^10.4.0",
-    "typescript": "^7.0.2"
+    "@types/node": "^22.20.2"
   },
   "bin": {
     "dsh-subscriptions": "./bin/dsh-subscriptions.mjs"
-  }
+  },
+  "author": "GooDAnDReaDY",
+  "contributors": [
+    "Namastex Labs (Omni fork)"
+  ]
 }

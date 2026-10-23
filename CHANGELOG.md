@@ -1,3 +1,23 @@
+## [0.7.21-omni.1] - 2026-10-23
+
+Omni-maintained fork (branch `omni`), based on upstream 0.7.21.
+
+### Removed
+- Vendors that DSH's own sign-ins or another vetted plugin already cover: `codex`, `claude`
+  (Omni uses the official Claude Code CLI through dsh-oh-my-claude), `grok`, `kimi`, `copilot`,
+  with their local-CLI import, OAuth defaults, capability, rate-limit, scope, reset-window,
+  cascade, instruction and settings entries.
+- The local Ollama provider and exhausted-pool fallback; Omni connects Ollama as a local route.
+- The self-updater (`/dsh-subscriptions/update`, the header badge and the update button):
+  versions arrive only through Omni's reviewed pins.
+- Codex reset credits, Codex fast mode and verbosity, the Codex/Grok image and video tools and
+  the `subscriptionImages` service, and device-code login (only Codex and Grok offered it).
+- The Russian and Chinese READMEs, which documented the removed vendors.
+
+### Changed
+- Cross-vendor fallback chains and the composer's provider switcher now use the kept vendors.
+- `npm test` runs the fork's contract tests (`test/omni-fork.test.mjs`).
+
 ## [0.7.21] - 2026-10-23
 
 ### Fixed
